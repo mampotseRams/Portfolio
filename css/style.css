@@ -1,0 +1,384 @@
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI',sans-serif;
+}
+
+/* =====================
+   THEME VARIABLES
+===================== */
+
+:root{
+--bg:#0f0f14;
+--text:#f5f5f5;
+--card:#1b1b25;
+--header:#15151d;
+--accent:#ff79c6;
+--accent-hover:#ff4fb2;
+}
+
+.light-mode{
+--bg:#ffffff;
+--text:#111;
+--card:#f2f2f2;
+--header:#ffffff;
+}
+
+/* =====================
+   BODY
+===================== */
+
+body{
+background:var(--bg);
+color:var(--text);
+line-height:1.6;
+transition:0.3s ease;
+}
+
+/* =====================
+   SCROLL BAR (optional polish)
+===================== */
+
+::-webkit-scrollbar{
+width:8px;
+}
+
+::-webkit-scrollbar-thumb{
+background:var(--accent);
+border-radius:10px;
+}
+
+/* =====================
+   HEADER
+===================== */
+
+header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:18px 8%;
+background:var(--header);
+position:sticky;
+top:0;
+z-index:1000;
+flex-wrap:wrap;
+gap:10px;
+}
+
+.logo{
+font-size:22px;
+font-weight:bold;
+color:var(--accent);
+}
+
+/* NAV */
+nav{
+display:flex;
+gap:18px;
+flex-wrap:wrap;
+justify-content:center;
+}
+
+nav a{
+text-decoration:none;
+color:var(--text);
+font-weight:500;
+transition:0.3s;
+position:relative;
+}
+
+nav a:hover{
+color:var(--accent);
+}
+
+/* active page */
+nav a.active{
+color:var(--accent);
+border-bottom:2px solid var(--accent);
+padding-bottom:3px;
+}
+
+/* =====================
+   THEME BUTTON
+===================== */
+
+#theme-toggle{
+border:2px solid var(--accent);
+background:none;
+color:var(--accent);
+padding:6px 12px;
+border-radius:20px;
+cursor:pointer;
+transition:0.3s;
+}
+
+#theme-toggle:hover{
+background:var(--accent);
+color:white;
+}
+
+/* =====================
+   HERO
+===================== */
+
+.hero{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:110px 8%;
+gap:60px;
+flex-wrap:wrap;
+animation:fadeIn 0.8s ease forwards;
+}
+
+.hero-text{
+flex:1;
+min-width:280px;
+}
+
+.hero-text h1{
+font-size:42px;
+margin-bottom:10px;
+}
+
+.hero-text span{
+color:var(--accent);
+}
+
+.hero img{
+width:240px;
+max-width:100%;
+border-radius:50%;
+border:5px solid var(--accent);
+}
+
+/* =====================
+   SECTIONS
+===================== */
+
+.section{
+padding:90px 8%;
+animation:fadeIn 0.8s ease forwards;
+}
+
+.section h2{
+margin-bottom:25px;
+color:var(--accent);
+}
+
+/* spacing blocks */
+.space-block{
+display:flex;
+flex-direction:column;
+gap:15px;
+max-width:800px;
+}
+
+/* =====================
+   CARDS
+===================== */
+
+.cards{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+gap:30px;
+margin-top:20px;
+}
+
+.card{
+background:var(--card);
+padding:20px;
+border-radius:12px;
+text-align:center;
+transition:0.3s ease;
+}
+
+.card:hover{
+transform:translateY(-10px);
+box-shadow:0 15px 30px rgba(255,121,198,0.25);
+}
+
+/* card images */
+.card img{
+width:100%;
+height:160px;
+object-fit:cover;
+border-radius:10px;
+margin-bottom:10px;
+}
+
+/* =====================
+   BUTTONS
+===================== */
+
+.btn{
+display:inline-block;
+margin-top:12px;
+padding:10px 18px;
+background:var(--accent);
+color:white;
+border-radius:6px;
+text-decoration:none;
+transition:0.3s;
+}
+
+.btn:hover{
+background:var(--accent-hover);
+transform:scale(1.05);
+}
+
+/* =====================
+   SKILLS
+===================== */
+
+.skills{
+display:flex;
+flex-wrap:wrap;
+gap:10px;
+margin-top:15px;
+}
+
+.skills span{
+padding:10px 14px;
+border:1px solid var(--accent);
+border-radius:20px;
+font-size:14px;
+}
+
+/* =====================
+   CERTIFICATE FIX
+===================== */
+
+.certificate{
+width:100%;
+max-width:380px;
+display:block;
+margin:20px auto;
+border-radius:10px;
+box-shadow:0 10px 20px rgba(0,0,0,0.3);
+}
+
+/* =====================
+   CONTACT LAYOUT
+===================== */
+
+.contact-container{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:30px;
+margin-top:20px;
+}
+
+.contact-form{
+display:flex;
+flex-direction:column;
+gap:15px;
+}
+
+.contact-form input,
+.contact-form textarea{
+padding:12px;
+border:none;
+border-radius:8px;
+background:var(--card);
+color:var(--text);
+outline:none;
+}
+
+/* =====================
+   FOOTER
+===================== */
+
+footer{
+text-align:center;
+padding:25px;
+background:var(--header);
+margin-top:40px;
+}
+
+/* =====================
+   ANIMATION
+===================== */
+
+@keyframes fadeIn{
+from{
+opacity:0;
+transform:translateY(25px);
+}
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+
+/* =====================
+   WHATSAPP BUTTON
+===================== */
+
+.whatsapp{
+position:fixed;
+bottom:20px;
+right:20px;
+background:var(--accent);
+color:white;
+padding:15px;
+border-radius:50%;
+font-size:20px;
+text-decoration:none;
+box-shadow:0 5px 15px rgba(0,0,0,0.3);
+z-index:999;
+}
+
+/* =====================
+   PROGRESS BAR
+===================== */
+
+#progress{
+position:fixed;
+top:0;
+left:0;
+height:4px;
+background:var(--accent);
+width:0%;
+z-index:9999;
+}
+
+/* =====================
+   MOBILE RESPONSIVE
+===================== */
+
+@media(max-width:768px){
+
+header{
+flex-direction:column;
+text-align:center;
+}
+
+.hero{
+flex-direction:column;
+text-align:center;
+padding:70px 5%;
+}
+
+.section{
+padding:60px 5%;
+}
+
+.contact-container{
+grid-template-columns:1fr;
+}
+
+nav{
+justify-content:center;
+}
+
+.hero img{
+width:180px;
+}
+
+.hero-text h1{
+font-size:30px;
+}
+
+}
